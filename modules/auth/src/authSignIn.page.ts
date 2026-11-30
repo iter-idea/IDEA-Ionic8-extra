@@ -273,6 +273,12 @@ export class IDEAAuthSignInPage {
     if (err?.name === 'UserNotConfirmedException') return 'IDEA_AUTH.CONFIRM_YOUR_EMAIL_TO_LOGIN';
     if (err?.name === 'UserLambdaValidationException' && err.message?.includes('@IDEA_COGNITO_TRANSITION'))
       return 'IDEA_AUTH.CHANGE_YOUR_PASSWORD_TO_LOGIN';
+    // the same name as a wrong password, told apart by the message; the password reset reaches an account never
+    // activated only through the app's action (see the README)
+    if (err?.name === 'NotAuthorizedException' && /temporary password has expired/i.test(err.message ?? ''))
+      return this._env.idea.auth.preparePasswordResetPath
+        ? 'IDEA_AUTH.TEMPORARY_PASSWORD_EXPIRED_CHOOSE_A_NEW_ONE'
+        : 'IDEA_AUTH.TEMPORARY_PASSWORD_EXPIRED';
     return 'IDEA_AUTH.AUTHENTICATION_FAILED';
   }
 

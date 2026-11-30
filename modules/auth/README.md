@@ -50,11 +50,28 @@ Then delete the app's CSS aimed at the old pages (`.authCard`, `.flexBox`, `idea
 
 A provider with `type` (deprecated) goes to `auth/<type>`, and `auth/okta` stays mounted on the same page for the links already handed out.
 
+### Accounts never activated
+
+An account created with a temporary password stays `FORCE_CHANGE_PASSWORD` until its first sign-in replaces it, and two things go wrong in that state:
+
+- after the pool's `TemporaryPasswordValidityDays`, the sign-in fails with `NotAuthorizedException`, the same name as a wrong password: the sign-in page tells it from the message ("Temporary password has expired…") and says that the temporary password expired;
+- the password reset gets no code, and Cognito doesn't say so: with `PreventUserExistenceErrors` on, it answers the request as if it had sent one.
+
+By default the sign-in page asks to get a new temporary password from whoever manages the app. With `environment.idea.auth.preparePasswordResetPath`, the password reset reaches those accounts too, and the sign-in page leads to it instead. The setting is the API path of the app's public action (no authorizer), which the page asks before every reset, after the check of the external providers' domains: `PATCH <path>` with `{ action: 'PREPARE_PASSWORD_RESET', email }`. Its failure doesn't stop the reset: the page waits for it 10 seconds at most, and logs it in the console as a warning. The back-end does it with `Cognito.preparePasswordReset` of `idea-aws` (≥ 4.11.0; its role needs `cognito-idp:AdminGetUser` and `cognito-idp:AdminSetUserPassword` on the pool): an account never activated, enabled, with a verified email and not linked to an external provider gets a random permanent password that nobody knows, so that it becomes `CONFIRMED` and Cognito sends the code; any other account is left as it is. The action answers nothing, unless the app accepts to tell whether an email has an account: then `{ outcome: 'NOT_FOUND' }` or `{ outcome: 'DISABLED' }` (the method's outcomes), which the page shows instead of asking for a code. The app can word these two answers itself (e.g. pointing to its registration request) with the terms `IDEA_VARIABLES.USER_NOT_FOUND` and `IDEA_VARIABLES.USER_DISABLED`, which the page prefers to its own.
+
+- The action's body carries an email typed by anyone, often of somebody with no account: keep it out of the logs (`idea-aws` logs every body: mask it in `getEventSummary`).
+- Whoever knows the email of an account never activated can void its temporary password, even a valid one: its owner then goes through the reset. It's the price of a public action.
+- Once prepared, the account is `CONFIRMED` though nobody has signed in: Cognito doesn't resend its invitation any more (`resendPassword` is refused), and the status no longer tells who never signed in.
+- Leave it off where an account never activated may be meant to sign in through an external provider before it's linked to it (e.g. AIRP): such an account would get a password of the app, past the provider's rules. An account already linked never gets one anyway. An email of `externalProviders`' domains is only kept away by the page, which never asks the action for it: the action is public, so an app with external providers that turns the setting on refuses those domains in its action too.
+
+The pages of `routes` don't have it.
+
 ### Settings
 
 In `environment.idea.auth`, besides the current ones (`title`, `website`, `hasIntroPage`, `registrationIsPossible`, `passwordPolicy`, …):
 
 - `logo`: `{ light: string; dark?: string }`, the paths of the logo, the dark one shown with the system's dark mode; default `assets/icons/icon-auth.svg` and `assets/icons/icon-auth-alt.svg`.
+- `preparePasswordResetPath`: `string[]`, the API path of the action that lets the password reset reach the accounts never activated; off by default (see [Accounts never activated](#accounts-never-activated)).
 
 The header shows the logo, the `title` and the `IDEA_VARIABLES.TAGLINE` term, if any; the footer the terms (`IDEA_VARIABLES.TERMS_AND_CONDITIONS_URL`, `IDEA_VARIABLES.PRIVACY_POLICY_URL`), the link to the intro page (with `hasIntroPage`: "Website", or the `IDEA_VARIABLES.INTRO_LINK` term, e.g. "Discover AIRP") and, with `website`, ITER IDEA's logo after "Made by" (or the `IDEA_VARIABLES.MADE_BY` term): the app's `assets/icons/idea.png` (`idea-alt.png` with the system's dark mode). Without `website`, which only these pages use, no credit.
 

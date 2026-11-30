@@ -41,6 +41,9 @@ export interface IDEAEnvironmentConfiguration {
       forceLoginWithMFA: boolean;
       // the logo of the pages of `IDEAAuthRoutes`; the dark one with the system's dark mode
       logo?: { light: string; dark?: string };
+      // the API path of the app's public action that lets the password reset of `IDEAAuthRoutes` reach the accounts
+      // never activated (see the auth module's README); without it, they get no code
+      preparePasswordResetPath?: string[];
       // note: the passwordPolicy should be set matching the configuration of the Cognito User Pool
       passwordPolicy?: {
         minLength: number;

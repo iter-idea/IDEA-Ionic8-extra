@@ -1,7 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import { NavController, IonButton, IonInput, IonContent } from '@ionic/angular/standalone';
 import { isEmpty } from 'idea-toolbox';
-import { IDEAEnvironment, IDEALoadingService, IDEATranslatePipe } from '@idea-ionic/common';
+import {
+  IDEAApiService,
+  IDEAEnvironment,
+  IDEALoadingService,
+  IDEATranslatePipe,
+  IDEATranslationsService
+} from '@idea-ionic/common';
 
 import { IDEAAuthService } from './auth.service';
 import { IDEAAuthFlowService, IDEAAuthNotice } from './authFlow.service';
@@ -12,7 +18,8 @@ import { ExternalProvider, getExternalProviderOfEmail, getExternalProviderSignIn
 /**
  * The request of a password reset: Cognito sends a code to the email. An email of an external provider's domain gets
  * no code (its account has no password of the app, or one it can't use): the page says so and offers the provider's
- * sign-in instead.
+ * sign-in instead. An account never activated gets the code only through the app's action, asked first
+ * (`preparePasswordResetPath`, see the README).
  */
 @Component({
   selector: 'idea-auth-forgot-password',
@@ -81,6 +88,8 @@ export class IDEAAuthForgotPasswordPage {
   private _loading = inject(IDEALoadingService);
   private _auth = inject(IDEAAuthService);
   private _flow = inject(IDEAAuthFlowService);
+  private _api = inject(IDEAApiService);
+  private _translate = inject(IDEATranslationsService);
 
   externalProviders: ExternalProvider[] = this._env.aws.cognito?.externalProviders || [];
 
@@ -129,6 +138,11 @@ export class IDEAAuthForgotPasswordPage {
     }
     try {
       await this._loading.show();
+      const refusal = await this.preparePasswordReset(email);
+      if (refusal) {
+        this.notice.set({ kind: 'error', message: refusal });
+        return;
+      }
       await this._auth.forgotPassword(email);
       this._flow.email.set(email);
       this._flow.setNotice({ kind: 'success', message: 'IDEA_AUTH.PASSWORD_RESET_CODE_SENT' });
@@ -137,11 +151,40 @@ export class IDEAAuthForgotPasswordPage {
       const userNotFound = (err as Error)?.name === 'UserNotFoundException';
       this.notice.set({
         kind: 'error',
-        message: userNotFound ? 'IDEA_AUTH.USER_NOT_FOUND' : 'IDEA_AUTH.SENDING_FAILED'
+        message: userNotFound ? this.appTermOr('USER_NOT_FOUND') : 'IDEA_AUTH.PASSWORD_RESET_CODE_NOT_SENT'
       });
     } finally {
       this._loading.hide();
     }
+  }
+
+  /**
+   * The app's action (`preparePasswordResetPath`, see the README), asked before every reset: nothing here tells an
+   * account never activated from any other. Its failure doesn't stop the reset.
+   * @return the term to show instead of asking for the code, when the app's answer says why none would come
+   */
+  private async preparePasswordReset(email: string): Promise<string | null> {
+    const path = this._env.idea.auth.preparePasswordResetPath;
+    if (!path) return null;
+    try {
+      const body = { action: 'PREPARE_PASSWORD_RESET', email };
+      // a slow API mustn't hold the reset until the gateway's timeout (30 seconds)
+      const signal = AbortSignal.timeout(10_000);
+      const { outcome } = (await this._api.patchResource(path, { body, signal })) ?? {};
+      if (outcome === 'NOT_FOUND') return this.appTermOr('USER_NOT_FOUND');
+      if (outcome === 'DISABLED') return this.appTermOr('USER_DISABLED');
+    } catch (err) {
+      // the reset goes on: an account never activated gets no code, as with the setting off
+      console.warn('The action of preparePasswordResetPath failed:', err);
+    }
+    return null;
+  }
+  /**
+   * The app's own wording of an answer (e.g. pointing to its registration request), when it has one.
+   */
+  private appTermOr(term: string): string {
+    const appTerm = 'IDEA_VARIABLES.'.concat(term);
+    return this._translate._(appTerm) ? appTerm : 'IDEA_AUTH.'.concat(term);
   }
 
   signInWithCompanyAccount(): void {
