@@ -132,15 +132,7 @@ export class IDEAEchoPage implements OnInit {
   async followRegistrationLink(code: string, user: string): Promise<void> {
     try {
       await this._loading.show();
-      await this._API.postResource('cognito2', {
-        idea: true,
-        body: {
-          action: 'CONFIRM_SIGN_UP',
-          username: user,
-          confirmationCode: code,
-          cognitoUserPoolClientId: this._env.aws.cognito.userPoolClientId
-        }
-      });
+      await this.confirmSignUpWithCognito(user, code);
       this.success.set(true);
       this.content.set(this._translate._('IDEA_UNCOMMON.ECHO.ACCOUNT_CONFIRMED'));
     } catch (error) {
@@ -149,6 +141,28 @@ export class IDEAEchoPage implements OnInit {
     } finally {
       this._loading.hide();
     }
+  }
+  /**
+   * Cognito's ConfirmSignUp is public: it needs no credentials, only the code Cognito emailed. Asked to Cognito
+   * directly, so that no API of ours exposes actions on the accounts to anonymous callers.
+   */
+  private async confirmSignUpWithCognito(username: string, confirmationCode: string): Promise<void> {
+    const { userPoolId, userPoolClientId } = this._env.aws.cognito;
+    const region = String(userPoolId).split('_')[0];
+    const res = await fetch(`https://cognito-idp.${region}.amazonaws.com/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-amz-json-1.1',
+        'X-Amz-Target': 'AWSCognitoIdentityProviderService.ConfirmSignUp'
+      },
+      body: JSON.stringify({
+        ClientId: userPoolClientId,
+        Username: username,
+        ConfirmationCode: confirmationCode,
+        ForceAliasCreation: true
+      })
+    });
+    if (!res.ok) throw new Error('Sign-up not confirmed');
   }
   async followInvitationLink(code: string): Promise<void> {
     try {
