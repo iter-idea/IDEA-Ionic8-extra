@@ -102,9 +102,6 @@ export class IDEAEchoPage implements OnInit {
       case EchoRequests.INVITATION:
         this.followInvitationLink(code);
         break;
-      case EchoRequests.EMAIL_CHANGE:
-        this.followEmailChangeConfirmationLink(code);
-        break;
       case EchoRequests.GITHUB_INTEGRATION:
         this.endGitHubIntegrationFlow(code === 'done');
         break;
@@ -177,23 +174,6 @@ export class IDEAEchoPage implements OnInit {
       this._loading.hide();
     }
   }
-  async followEmailChangeConfirmationLink(code: string): Promise<void> {
-    try {
-      await this._loading.show();
-      await this._API.getResource('emailChangeRequests', {
-        idea: true,
-        resourceId: code,
-        params: { project: this._env.idea.project }
-      });
-      this.success.set(true);
-      this.content.set(this._translate._('IDEA_UNCOMMON.ECHO.EMAIL_CHANGED'));
-    } catch (error) {
-      this.success.set(false);
-      this.content.set(this._translate._('IDEA_UNCOMMON.ECHO.REQUEST_FAILED'));
-    } finally {
-      this._loading.hide();
-    }
-  }
   endGitHubIntegrationFlow(success: boolean): void {
     this.success.set(success);
     this.content.set(
@@ -236,7 +216,6 @@ export enum EchoRequests {
   MAINTENANCE = 'maintenance',
   REGISTRATION = 'registration',
   INVITATION = 'invitation',
-  EMAIL_CHANGE = 'email-change',
   GITHUB_INTEGRATION = 'github-integration',
   TRELLO_INTEGRATION = 'trello-integration',
   MICROSOFT_CALENDARS_INTEGRATION = 'microsoft-calendars-integration',

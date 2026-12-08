@@ -88,6 +88,5 @@
 - [idea-cacheable-resource](modules/uncommon/src/offline/cacheableResource.component.md)
 - [idea-offline-indicator](modules/uncommon/src/offline/offlineIndicator.component.md)
 - [idea-offline-manager](modules/uncommon/src/offline/offlineManager.component.md)
-- [idea-sentiment](modules/uncommon/src/sentiment/sentiment.component.md)
 - [idea-from-time-to-time](modules/uncommon/src/timeInterval/fromTimeToTime.component.md)
 - [idea-time-interval](modules/uncommon/src/timeInterval/timeInterval.component.md)

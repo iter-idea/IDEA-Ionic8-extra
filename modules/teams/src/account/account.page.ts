@@ -70,16 +70,6 @@ import { IDEATinCanService, IDEAAWSAPIService } from '@idea-ionic/uncommon';
             [label]="'IDEA_TEAMS.ACCOUNT.EMAIL' | translate"
             [(ngModel)]="newEmail"
           />
-          <ion-button
-            testId="setNewEmailButton"
-            slot="end"
-            fill="clear"
-            class="marginTop"
-            [title]="'IDEA_TEAMS.ACCOUNT.SET_A_NEW_EMAIL' | translate"
-            (click)="updateEmail()"
-          >
-            <ion-icon name="pencil" slot="icon-only" />
-          </ion-button>
         </ion-item>
         <ion-item>
           <ion-input
@@ -169,41 +159,6 @@ export class IDEAAccountPage implements OnInit {
     this.newEmail = this.user.email;
   }
 
-  async updateEmail(): Promise<void> {
-    const doUpdate = async ({ pwd, email }: any): Promise<void> => {
-      if (!email) return this._message.info('IDEA_TEAMS.ACCOUNT.INVALID_EMAIL');
-      try {
-        await this._loading.show();
-        const body = { password: pwd, newEmail: email, project: this._env.idea.project };
-        await this._API.postResource('emailChangeRequests', { idea: true, body });
-        const alert = await this._alert.create({
-          header: this._translate._('COMMON.OPERATION_COMPLETED'),
-          subHeader: this._translate._('IDEA_TEAMS.ACCOUNT.UPDATE_EMAIL_FLOW_EXPLANATION'),
-          buttons: [this._translate._('COMMON.GOT_IT')]
-        });
-        alert.present();
-      } catch (error) {
-        this._message.error('IDEA_TEAMS.ACCOUNT.OPERATION_FAILED_PASSWORD', {
-          requestId: (error as IDEAApiError).requestId
-        });
-      } finally {
-        this._loading.hide();
-      }
-    };
-
-    const header = this._translate._('IDEA_TEAMS.ACCOUNT.UPDATE_EMAIL');
-    const subHeader = this._translate._('IDEA_TEAMS.ACCOUNT.UPDATE_EMAIL_EXPLANATION');
-    const inputs: any[] = [
-      { name: 'pwd', type: 'password', placeholder: this._translate._('IDEA_TEAMS.ACCOUNT.YOUR_CURRENT_PASSWORD') },
-      { name: 'email', placeholder: this._translate._('IDEA_TEAMS.ACCOUNT.NEW_EMAIL') }
-    ];
-    const buttons = [
-      { text: this._translate._('COMMON.CANCEL'), role: 'cancel' },
-      { text: this._translate._('COMMON.CONFIRM'), handler: doUpdate }
-    ];
-    const alert = await this._alert.create({ header, subHeader, inputs, buttons });
-    alert.present();
-  }
   async updatePassword(): Promise<void> {
     const doUpdate = async ({ old, newP, new2 }: any): Promise<void> => {
       if (newP.length < 8)
