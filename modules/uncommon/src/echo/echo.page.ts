@@ -14,6 +14,7 @@ import { IDEAEnvironment, IDEALoadingService, IDEATranslatePipe, IDEATranslation
 
 import { IDEAAWSAPIService } from '../AWSAPI.service';
 import { IDEATinCanService } from '../tinCan.service';
+import { endExternalCalendarLink } from './externalCalendarLink';
 
 @Component({
   selector: 'idea-echo',
@@ -155,8 +156,7 @@ export class IDEAEchoPage implements OnInit {
       body: JSON.stringify({
         ClientId: userPoolClientId,
         Username: username,
-        ConfirmationCode: confirmationCode,
-        ForceAliasCreation: true
+        ConfirmationCode: confirmationCode
       })
     });
     if (!res.ok) throw new Error('Sign-up not confirmed');
@@ -193,13 +193,19 @@ export class IDEAEchoPage implements OnInit {
   async endExternalCalendarsIntegrationFlow(
     service: ExternalCalendarSources,
     code: string,
-    calendarId: string
+    state: string
   ): Promise<void> {
+    const calendarId = endExternalCalendarLink(state);
+    if (!calendarId) {
+      this.success.set(false);
+      this.content.set(this._translate._('IDEA_UNCOMMON.ECHO.EXTERNAL_CALENDARS_SOURCE_INTEGRATION_ERROR'));
+      return;
+    }
     try {
       await this._loading.show();
       await this._API.patchResource('calendars', {
         idea: true,
-        body: { action: 'SET_EXTERNAL_INTEGRATION', service, code, calendarId, project: this._env.idea.project }
+        body: { action: 'SET_EXTERNAL_INTEGRATION', code, calendarId, project: this._env.idea.project }
       });
       this.success.set(true);
       this.content.set(this._translate._('IDEA_UNCOMMON.ECHO.EXTERNAL_CALENDARS_SOURCE_INTEGRATION_SUCCESS'));

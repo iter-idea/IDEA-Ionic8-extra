@@ -43,7 +43,6 @@
     "DURATION": { "HH": "hh", "HOURS": "Horas", "MINUTES": "Minutos", "MM": "mm", "SECONDS": "Segundos", "SS": "ss" },
     "ECHO": {
       "ACCOUNT_CONFIRMED": "Conta confirmada: Você já pode entrar com a sua conta",
-      "EMAIL_CHANGED": "Endereço de e-mail atualizado com sucesso. É necessário que entre com a sua conta novamente",
       "EXTERNAL_CALENDARS_SOURCE_INTEGRATION_ERROR": "Erro ao efetuar a ligação com a conta externa; tente outra vez",
       "EXTERNAL_CALENDARS_SOURCE_INTEGRATION_SUCCESS": "A conta externa já está ligada. Volte para a página dos calendários para completar a configuração",
       "GITHUB_SOURCE_INTEGRATION_ERROR": "Erro ao integrar o GitHub; tente outra vez",
@@ -98,10 +97,6 @@
       "UPLOAD": "Carregar",
       "UPLOAD_QUEUE_REQUESTS_EXPLANATION": "Recursos criados offline precisam de ser carregados online",
       "YOU_ARE_OFFLINE": "Estás offline"
-    },
-    "SENTIMENT": {
-      "RESULT": { "MIXED": "Misto", "NEGATIVE": "Negativo", "NEUTRAL": "Neutro", "POSITIVE": "Positivo" },
-      "RESULT_HINT": "Detetámos um sentimento geralmente {{sentiment}} no texto"
     }
   }
 }

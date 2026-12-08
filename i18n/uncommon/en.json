@@ -43,7 +43,6 @@
     "DURATION": { "HH": "hh", "HOURS": "Hours", "MINUTES": "Minutes", "MM": "mm", "SECONDS": "Seconds", "SS": "ss" },
     "ECHO": {
       "ACCOUNT_CONFIRMED": "Account confirmed: you can now sign-in.",
-      "EMAIL_CHANGED": "Email address successfully updated. You now have to sign-in again.",
       "EXTERNAL_CALENDARS_SOURCE_INTEGRATION_ERROR": "Error while linking the external account; try again",
       "EXTERNAL_CALENDARS_SOURCE_INTEGRATION_SUCCESS": "The external account is now linked. Go back to the calendars page to complete the configuration",
       "GITHUB_SOURCE_INTEGRATION_ERROR": "Error during the integration of GitHub; try again.",
@@ -98,10 +97,6 @@
       "UPLOAD": "Upload",
       "UPLOAD_QUEUE_REQUESTS_EXPLANATION": "Resources created offline that must be uploaded online",
       "YOU_ARE_OFFLINE": "You are offline"
-    },
-    "SENTIMENT": {
-      "RESULT": { "MIXED": "Mixed", "NEGATIVE": "Negative", "NEUTRAL": "Neutral", "POSITIVE": "Positive" },
-      "RESULT_HINT": "We detected a generally {{sentiment}} sentiment from the text"
     }
   }
 }

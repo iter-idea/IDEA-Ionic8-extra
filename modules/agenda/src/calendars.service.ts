@@ -8,7 +8,7 @@ import {
   IDEATranslationsService,
   IDEASuggestionsComponent
 } from '@idea-ionic/common';
-import { IDEAAWSAPIService } from '@idea-ionic/uncommon';
+import { IDEAAWSAPIService, startExternalCalendarLink } from '@idea-ionic/uncommon';
 
 /**
  * Note: to test locally, you need to temporarily change the redirect URI:
@@ -81,6 +81,7 @@ export class IDEACalendarsService {
   async linkExtService(cal: Calendar, baseURL: string): Promise<void> {
     if (!cal.external) throw new Error('NOT_EXTERNAL');
     if (!baseURL) baseURL = window.location.protocol.concat('//', window.location.hostname);
+    const state = startExternalCalendarLink(cal.calendarId);
     let url: string;
     switch (cal.external.service) {
       case ExternalCalendarSources.GOOGLE:
@@ -92,7 +93,7 @@ export class IDEACalendarsService {
           '&include_granted_scopes=true' +
           '&access_type=offline&prompt=consent' +
           `&scope=${encodeURIComponent(this._env.google.apiScope)}` +
-          `&state=${encodeURIComponent(cal.calendarId)}`;
+          `&state=${encodeURIComponent(state)}`;
         break;
       case ExternalCalendarSources.MICROSOFT:
         url =
@@ -102,7 +103,7 @@ export class IDEACalendarsService {
           `&redirect_uri=${encodeURIComponent(baseURL.concat('/echo/microsoft-calendars-integration'))}` +
           '&response_mode=query' +
           `&scope=${encodeURIComponent(this._env.microsoft.apiScope)}` +
-          `&state=${encodeURIComponent(cal.calendarId)}`;
+          `&state=${encodeURIComponent(state)}`;
         break;
     }
     if (!url) throw new Error('INVALID_SERVICE');

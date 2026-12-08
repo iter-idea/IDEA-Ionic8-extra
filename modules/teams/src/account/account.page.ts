@@ -20,7 +20,6 @@ import {
 import { User } from 'idea-toolbox';
 import {
   IDEAApiError,
-  IDEAEnvironment,
   IDEALoadingService,
   IDEAMessageService,
   IDEATranslatePipe,
@@ -68,7 +67,7 @@ import { IDEATinCanService, IDEAAWSAPIService } from '@idea-ionic/uncommon';
             readonly="true"
             labelPlacement="stacked"
             [label]="'IDEA_TEAMS.ACCOUNT.EMAIL' | translate"
-            [(ngModel)]="newEmail"
+            [value]="user.email"
           />
         </ion-item>
         <ion-item>
@@ -140,7 +139,6 @@ import { IDEATinCanService, IDEAAWSAPIService } from '@idea-ionic/uncommon';
   ]
 })
 export class IDEAAccountPage implements OnInit {
-  protected _env = inject(IDEAEnvironment);
   private _tc = inject(IDEATinCanService);
   private _nav = inject(NavController);
   private _alert = inject(AlertController);
@@ -150,13 +148,11 @@ export class IDEAAccountPage implements OnInit {
   private _translate = inject(IDEATranslationsService);
 
   user: User;
-  newEmail: string;
   newPassword: string;
   newPasswordConfirm: string;
 
   ngOnInit(): void {
     this.user = new User(this._tc.get('user'));
-    this.newEmail = this.user.email;
   }
 
   async updatePassword(): Promise<void> {
