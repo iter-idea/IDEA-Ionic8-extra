@@ -16,7 +16,7 @@ import { IDEAAWSAPIService, startExternalCalendarLink } from '@idea-ionic/uncomm
  *  - in the client config file: `APP_URL`.
  * In both cases, the value should be set to `http://localhost:8100` (or according to the local URL).
  */
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class IDEACalendarsService {
   protected _env = inject(IDEAEnvironment);
   private _modal = inject(ModalController);
