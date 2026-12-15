@@ -1,0 +1,11 @@
+@use 'aiShared';
+
+// the mark of a value filled in from a proposal
+:where(idea-ai-mark) {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 4px;
+}
+:where(idea-ai-mark .idea-ai-badge) {
+  font-size: var(--idea-ai-mark-font-size, 0.75em);
+}

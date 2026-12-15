@@ -226,6 +226,34 @@
           }
         }
       }
+    },
+    "ai": {
+      "projectType": "library",
+      "root": "modules/ai",
+      "sourceRoot": "modules/ai/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "modules/ai/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "modules/ai/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "modules/ai/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["modules/ai/src/**/*.ts", "modules/ai/src/**/*.html"]
+          }
+        }
+      }
     }
   },
   "schematics": {

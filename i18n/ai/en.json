@@ -1,0 +1,38 @@
+{
+  "IDEA_AI": {
+    "BADGE": "AI",
+    "TITLE": "Suggestion",
+    "STATUS": {
+      "PENDING": "Preparing…",
+      "READY": "To check",
+      "APPLIED": "Used",
+      "SLOW": "Taking long",
+      "FAILED": "No suggestion",
+      "UNAVAILABLE": "Not available",
+      "TOO_LARGE": "File too large"
+    },
+    "HINT": {
+      "APPLIED": "Fields filled in by AI: check them before saving.",
+      "SLOW": "AI is taking longer than expected: fill in the fields by hand.",
+      "FAILED": "AI found nothing to suggest: fill in the fields by hand.",
+      "UNAVAILABLE": "AI isn't available right now: fill in the fields by hand.",
+      "TOO_LARGE": "The file is too large for AI: fill in the fields by hand."
+    },
+    "USE": "Use the suggestion",
+    "DISMISS": "Ignore",
+    "CHIP": {
+      "PENDING": "Preparing…",
+      "READY": "Suggestion ready",
+      "APPLIED": "Filled in by AI",
+      "SLOW": "Taking long",
+      "FAILED": "No suggestion",
+      "UNAVAILABLE": "Not available",
+      "TOO_LARGE": "File too large"
+    },
+    "TOAST_READY": "An AI suggestion is ready",
+    "TOAST_READY_FOR": "The AI suggestion for {{subject}} is ready",
+    "OPEN": "Open",
+    "CLOSE": "Close",
+    "MARK": "Filled in by AI: check before saving"
+  }
+}

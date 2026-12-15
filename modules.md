@@ -7,6 +7,20 @@
 - [idea-calendar-creation](modules/agenda/src/calendarCreation.component.md)
 - [idea-calendar-item](modules/agenda/src/calendarItem.component.md)
 
+## ai
+
+- [idea-ai-chip](modules/ai/src/aiChip.component.md). An AI function's request in a chip, where a page has little room (e.g. a toolbar, a list's row): the "AI" badge and
+  its state in a word, and the request in full in a popover, with its proposal to use or ignore. The short texts are
+  the module's (`IDEA_AI.CHIP.*`); the popover's follow `texts`. The chip is Ionic's, skinned by the project's theme.
+- [idea-ai-mark](modules/ai/src/aiMark.component.md). The mark of a value filled in from an AI function's proposal, next to its field (e.g. in its label) until the entity
+  is saved: the "AI" badge, since IDEA's AI standard wants a proposal marked as such in the UI. Its text is the
+  module's (`IDEA_AI.MARK`), or `text`; it is the mark's tooltip and accessible name.
+- [idea-ai-request](modules/ai/src/aiRequest.component.md). An AI function's request, inline, where the page shows what it is about (e.g. under a file just uploaded), with the
+  "AI" badge in every state. While it runs and once it proposes, a card: the proposal's fields, waiting for their
+  values and then filled in at the same size, to use or ignore, then the proposal used. A request that ended with none
+  takes one line, its hint in the tooltip. Changes are announced (`aria-live`). Its look follows the project's design
+  system through the `--idea-ai-*` tokens and its stable classes (see the module's README).
+
 ## auth
 
 - [idea-auth-notice](modules/auth/src/authNotice.component.md). A notice in a page of `IDEAAuthRoutes`, next to what it refers to. An error is announced at once (`alert`); the

@@ -1,0 +1,38 @@
+{
+  "IDEA_AI": {
+    "BADGE": "IA",
+    "TITLE": "Propuesta",
+    "STATUS": {
+      "PENDING": "Preparando…",
+      "READY": "Por revisar",
+      "APPLIED": "Usada",
+      "SLOW": "Con retraso",
+      "FAILED": "Sin propuesta",
+      "UNAVAILABLE": "No disponible",
+      "TOO_LARGE": "Archivo demasiado grande"
+    },
+    "HINT": {
+      "APPLIED": "Campos completados por la IA: revísalos antes de guardar.",
+      "SLOW": "La IA está tardando más de lo previsto: completa los campos a mano.",
+      "FAILED": "La IA no encontró nada que proponer: completa los campos a mano.",
+      "UNAVAILABLE": "La IA no está disponible en este momento: completa los campos a mano.",
+      "TOO_LARGE": "El archivo es demasiado grande para la IA: completa los campos a mano."
+    },
+    "USE": "Usar la propuesta",
+    "DISMISS": "Ignorar",
+    "CHIP": {
+      "PENDING": "Preparando…",
+      "READY": "Propuesta lista",
+      "APPLIED": "Completado por la IA",
+      "SLOW": "Con retraso",
+      "FAILED": "Sin propuesta",
+      "UNAVAILABLE": "No disponible",
+      "TOO_LARGE": "Archivo demasiado grande"
+    },
+    "TOAST_READY": "Una propuesta de la IA está lista",
+    "TOAST_READY_FOR": "La propuesta de la IA para {{subject}} está lista",
+    "OPEN": "Abrir",
+    "CLOSE": "Cerrar",
+    "MARK": "Completado por la IA: revísalo antes de guardar"
+  }
+}

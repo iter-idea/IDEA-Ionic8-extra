@@ -11,7 +11,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
-    "build:all": "ng build common && ng build uncommon && ng build auth && ng build editor && ng build agenda && ng build auth0 && ng build teams && ng build barcode",
+    "build:all": "ng build common && ng build ai && ng build uncommon && ng build auth && ng build editor && ng build agenda && ng build auth0 && ng build teams && ng build barcode",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -62,7 +62,7 @@
     "dompurify": "^3.4.17",
     "eslint": "^9.32.0",
     "heic2any": "^0.0.4",
-    "idea-toolbox": "^7.4.0",
+    "idea-toolbox": "^7.5.1",
     "ng-packagr": "^22.0.0",
     "prettier": "^3.6.2",
     "qrcode": "^1.5.4",

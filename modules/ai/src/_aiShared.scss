@@ -1,0 +1,36 @@
+// The tokens and the badge every view of `@idea-ionic/ai` shares (tokens and classes: the module's README). Zero
+// specificity (`:where`), so an app's plain class wins; where Ionic or the apps style first, the rules match it:
+// `ion-button`, `ion-chip` and `ion-popover` by class.
+
+:where(idea-ai-request, idea-ai-chip, idea-ai-mark, .idea-ai-popover) {
+  --_accent: var(--idea-ai-accent, var(--ion-color-primary, #0054e9));
+  --_neutral: var(--idea-ai-neutral, var(--ion-color-medium, #636469));
+  --_success: var(--idea-ai-success, var(--ion-color-success, #2dd55b));
+  --_text: var(--idea-ai-text-color, var(--ion-text-color, #000));
+  --_muted: var(--idea-ai-muted-color, color-mix(in srgb, var(--_neutral) 55%, var(--_text)));
+  --_border-color: var(
+    --idea-ai-border-color,
+    var(--ion-border-color, color-mix(in srgb, var(--_neutral) 35%, transparent))
+  );
+  --_badge-background: var(--idea-ai-badge-background, color-mix(in srgb, var(--_accent) 12%, transparent));
+  --_badge-color: var(--idea-ai-badge-color, var(--_accent));
+  --_padding: var(--idea-ai-padding, 14px);
+}
+
+// the badge of what an AI function proposes, in every view
+:where(.idea-ai-badge) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 1.7em;
+  padding: 0 0.55em;
+  border-radius: var(--idea-ai-badge-radius, 999px);
+  background: var(--_badge-background);
+  color: var(--_badge-color);
+  font-size: var(--idea-ai-badge-font-size, 0.8em);
+  font-weight: var(--idea-ai-badge-font-weight, 700);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}

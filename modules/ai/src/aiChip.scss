@@ -1,0 +1,20 @@
+@use 'aiShared';
+
+// the chip, and the popover that holds the request in full
+:where(idea-ai-chip) {
+  display: inline-block;
+}
+:where(ion-chip.idea-ai-chip) {
+  --color: var(--idea-ai-chip-color, var(--_muted));
+}
+:where(.idea-ai-chip .idea-ai-badge) {
+  margin-inline-end: 6px;
+}
+:where(.idea-ai-chip-icon) {
+  width: var(--idea-ai-chip-icon-size, 0.9em);
+  height: var(--idea-ai-chip-icon-size, 0.9em);
+  margin-inline-end: 4px;
+}
+:where(ion-popover.idea-ai-popover) {
+  --width: var(--idea-ai-popover-width, min(360px, calc(100vw - 32px)));
+}

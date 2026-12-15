@@ -1,0 +1,32 @@
+{
+  "name": "@idea-ionic/ai",
+  "version": "8.17.1",
+  "description": "IDEA Ionic views of the AI functions of IDEA's AI standard",
+  "license": "MPL-2.0",
+  "author": "ITER IDEA <info@iter-idea.com> (https://iter-idea.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iter-idea/IDEA-Ionic8-extra"
+  },
+  "homepage": "https://github.com/iter-idea/IDEA-Ionic8-extra/tree/main/modules/ai",
+  "keywords": [
+    "idea",
+    "ionic",
+    "angular",
+    "ai"
+  ],
+  "bugs": {
+    "url": "https://github.com/iter-idea/IDEA-Ionic8-extra/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.2",
+    "@angular/core": "^22.0.2",
+    "@idea-ionic/common": "^8.x.x",
+    "@ionic/angular": "^8.8.11",
+    "idea-toolbox": "^7.5.1"
+  },
+  "dependencies": {
+    "tslib": "^2.4.1"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,151 @@
+@use 'aiShared';
+
+// the request inline: a card while it runs and once it proposes, one line when it ended with none
+:where(idea-ai-request) {
+  display: block;
+}
+:where(.idea-ai-request) {
+  position: relative;
+  overflow: hidden;
+  border: var(--idea-ai-border-width, 1px) solid var(--_border-color);
+  border-radius: var(--idea-ai-radius, 12px);
+  background: var(--idea-ai-background, var(--ion-card-background, var(--ion-background-color, #fff)));
+  box-shadow: var(--idea-ai-shadow, none);
+  color: var(--_text);
+  font-size: var(--idea-ai-font-size, inherit);
+  line-height: var(--idea-ai-line-height, 1.35);
+}
+:where(.idea-ai-request[data-state='ready']) {
+  border-color: var(--idea-ai-ready-border-color, color-mix(in srgb, var(--_accent) 50%, var(--_border-color)));
+}
+:where(.idea-ai-request[data-state='ready'], .idea-ai-request[data-state='applied']) {
+  box-shadow: var(--idea-ai-proposal-shadow, var(--idea-ai-shadow, none));
+}
+:where(.idea-ai-request-header, .idea-ai-request--line) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: var(--idea-ai-header-min-height, 44px);
+  padding: 8px var(--_padding);
+}
+:where(.idea-ai-request-header) {
+  border-bottom: var(--idea-ai-border-width, 1px) solid var(--idea-ai-header-border-color, var(--_border-color));
+  background: var(--idea-ai-header-background, transparent);
+  color: var(--idea-ai-header-color, inherit);
+}
+:where(.idea-ai-request-header .idea-ai-badge) {
+  background: var(--idea-ai-header-badge-background, var(--_badge-background));
+  color: var(--idea-ai-header-badge-color, var(--_badge-color));
+}
+:where(.idea-ai-request-title) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--idea-ai-title-font-size, 1.07em);
+  font-weight: var(--idea-ai-title-font-weight, 700);
+}
+:where(.idea-ai-request-status) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--idea-ai-status-color, var(--_muted));
+  font-size: var(--idea-ai-status-font-size, 0.9em);
+}
+:where(.idea-ai-request-header .idea-ai-request-status) {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+:where(.idea-ai-request[data-state='ready'] .idea-ai-request-status) {
+  color: var(--idea-ai-ready-status-color, var(--_accent));
+  font-weight: 600;
+}
+:where(.idea-ai-request[data-state='applied'] .idea-ai-request-status) {
+  color: var(--idea-ai-applied-status-color, var(--_success));
+}
+:where(.idea-ai-request--line .idea-ai-request-status) {
+  min-width: 0;
+  color: var(--idea-ai-line-color, var(--_muted));
+  font-size: var(--idea-ai-line-font-size, inherit);
+}
+:where(.idea-ai-request-status-icon) {
+  flex: none;
+  width: var(--idea-ai-icon-size, 1.15em);
+  height: var(--idea-ai-icon-size, 1.15em);
+}
+:where(.idea-ai-request-fields) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--idea-ai-fields-gap, 8px 18px);
+  margin: 0;
+  padding: 12px var(--_padding) 2px;
+}
+:where(.idea-ai-request-fields dt) {
+  color: var(--idea-ai-label-color, var(--_muted));
+}
+:where(.idea-ai-request-fields dd) {
+  min-height: 1.35em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+:where(.idea-ai-request-fields ion-skeleton-text) {
+  height: 0.8em;
+  margin: 0.3em 0 0;
+  border-radius: 4px;
+}
+:where(.idea-ai-request-content) {
+  padding: 12px var(--_padding) 2px;
+  overflow-wrap: anywhere;
+}
+:where(.idea-ai-request-content:empty) {
+  display: none;
+}
+:where(.idea-ai-request-footer) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: var(--idea-ai-actions-justify, flex-end);
+  gap: var(--idea-ai-actions-gap, 4px);
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 4px calc(var(--_padding) - 4px) 8px;
+}
+:where(.idea-ai-request-hint) {
+  margin-inline-end: auto;
+  padding-inline-start: 4px;
+  color: var(--_muted);
+  font-size: var(--idea-ai-status-font-size, 0.9em);
+}
+:where(ion-button.idea-ai-button) {
+  margin: 0;
+}
+// the hint of a request that ended with none, for screen readers: the others have it in the tooltip
+:where(.idea-ai-hidden) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// in the chip's popover the request is the card, and a request that ended with none shows its hint, there being room
+// for it and no tooltip on a touch screen
+:where(.idea-ai-popover .idea-ai-request) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+:where(.idea-ai-popover .idea-ai-request--line) {
+  flex-wrap: wrap;
+}
+:where(.idea-ai-popover .idea-ai-request--line .idea-ai-hidden) {
+  position: static;
+  flex-basis: 100%;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: var(--_muted);
+  font-size: var(--idea-ai-status-font-size, 0.9em);
+}
