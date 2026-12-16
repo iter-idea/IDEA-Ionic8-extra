@@ -4,8 +4,12 @@
 :where(idea-ai-chip) {
   display: inline-block;
 }
+// on the scale of the text around it, as a status in a line: Ionic's chip is a control's size
 :where(ion-chip.idea-ai-chip) {
   --color: var(--idea-ai-chip-color, var(--_muted));
+  height: var(--idea-ai-chip-height, 28px);
+  min-height: var(--idea-ai-chip-height, 28px);
+  font-size: var(--idea-ai-chip-font-size, 12px);
 }
 :where(.idea-ai-chip .idea-ai-badge) {
   margin-inline-end: 6px;

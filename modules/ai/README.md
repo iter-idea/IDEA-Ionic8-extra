@@ -142,6 +142,8 @@ Set where the app sets its theme (light and dark); all optional, they default to
 | `--idea-ai-badge-font-size`         | `0.8em`                                              |
 | `--idea-ai-badge-font-weight`       | `700`                                                |
 | `--idea-ai-chip-color`              | the muted color (a chip with no proposal)            |
+| `--idea-ai-chip-font-size`          | `12px`                                               |
+| `--idea-ai-chip-height`             | `28px`                                               |
 | `--idea-ai-chip-icon-size`          | `0.9em`                                              |
 | `--idea-ai-popover-width`           | `min(360px, calc(100vw - 32px))`                     |
 | `--idea-ai-mark-font-size`          | `0.75em` (the mark's badge)                          |
