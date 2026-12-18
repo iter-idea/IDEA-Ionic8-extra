@@ -13,6 +13,9 @@ then
   exit -1
 fi
 
+# install the dependencies as the lock records them: a release is never built on a version nobody reviewed
+npm ci
+
 # generate docs (compile the TypeScript generator first)
 cd generateDocs
 npm ci

@@ -40,6 +40,8 @@ Install once, from the repository root — do **not** run `npm i` inside `module
 npm ci
 ```
 
+It takes npm 12 or later (`npm install -g npm@12`: Node's own is older). A version of a dependency is installed only 7 days after its publication, and no dependency runs its install script unless `package.json` approves it (`allowScripts`): the rules are in `.npmrc`.
+
 Build the libraries in dependency order (`common` and `uncommon` first); `build:all` encodes that order:
 
 ```

@@ -5,6 +5,10 @@ on:
   push:
     branches: [main, development]
 
+# the job only reads the repository: whatever runs in it finds a token that can't write to it
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +19,8 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: package-lock.json
+      # Node's own npm is older than the one the workspace requires (devEngines)
+      - run: npm install -g npm@12 --min-release-age=7
       - run: npm ci
       - run: npm run lint
       # libraries must be built in dependency order (siblings resolve from dist/ via tsconfig paths)
