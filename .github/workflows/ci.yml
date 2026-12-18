@@ -17,10 +17,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-      # Node's own npm is older than the one the workspace requires (devEngines)
+      # Node's own npm is older than the one the workspace requires (devEngines), which here, at the workspace's
+      # root, refuses it any command: so setup-node can't cache for it, and the cache comes after npm 12
       - run: npm install -g npm@12 --min-release-age=7
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci
       - run: npm run lint
       # libraries must be built in dependency order (siblings resolve from dist/ via tsconfig paths)
