@@ -26,6 +26,7 @@
       "ALLOWED_FORMATS_AND_SIZE": "Allowed formats: {{formats}}; max file size: {{size}}MB.",
       "UPLOADING": "Uploading...",
       "FILE_IS_TOO_BIG": "The file is too big (max: {{maxSize}} MB)",
+      "FILE_TYPE_NOT_ACCEPTED": "The file format is not allowed",
       "NO_ATTACHMENTS": "No attachments",
       "ADD_SECTION": "Add a section",
       "ADD_SECTION_HINT": "Choose a name for the new section",

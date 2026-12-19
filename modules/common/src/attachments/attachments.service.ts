@@ -13,6 +13,10 @@ export class IDEAAttachmentsService {
 
   /**
    * Upload a new attachment related to an entity and return the `attachmentId`.
+   * The request for the upload URL declares the file in its body (`file: { type, size }`), so that a back-end can sign
+   * the URL for that file alone and refuse one it doesn't accept (`Attachments.put({ file, accept })`, from idea-aws
+   * 4.12.3) with the error "File type not accepted" or "File is too big". An upload that S3 refuses throws
+   * "Upload failed", since nothing was stored under the ID.
    */
   async uploadAndGetId(
     file: File,
@@ -22,9 +26,14 @@ export class IDEAAttachmentsService {
     try {
       const { maxFileUploadSizeMB } = this._env.idea.app;
       if (maxFileUploadSizeMB && bytesToMegaBytes(file.size) > maxFileUploadSizeMB) throw new Error('File is too big');
-      const body = { action: options.customAction || 'GET_ATTACHMENT_UPLOAD_URL' };
+      const body = {
+        action: options.customAction || 'GET_ATTACHMENT_UPLOAD_URL',
+        file: { type: file.type, size: file.size }
+      };
       const { url, id } = await this._api.patchResource(entityPath, { body });
-      await fetch(url, { method: 'PUT', body: file, headers: { 'Content-Type': file.type } });
+      // a URL bound to the file is signed for the type declared above, which this header must carry as it is
+      const res = await fetch(url, { method: 'PUT', body: file, headers: { 'Content-Type': file.type } });
+      if (!res.ok) throw new Error('Upload failed');
       return id;
     } finally {
       // The raw S3 `fetch` PUT settles outside the Angular zone; on the next macrotask refresh the

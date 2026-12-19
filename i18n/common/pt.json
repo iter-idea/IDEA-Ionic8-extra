@@ -26,6 +26,7 @@
       "ALLOWED_FORMATS_AND_SIZE": "Formatos permitidos: {{formats}}; tamanho máximo do ficheiro: {{size}}MB.",
       "UPLOADING": "A carregar...",
       "FILE_IS_TOO_BIG": "O ficheiro é demasiado grande (máx.: {{maxSize}} MB)",
+      "FILE_TYPE_NOT_ACCEPTED": "O formato do ficheiro não é permitido",
       "NO_ATTACHMENTS": "Sem anexos",
       "ADD_SECTION": "Adicionar uma secção",
       "ADD_SECTION_HINT": "Escolha um nome para a nova secção",

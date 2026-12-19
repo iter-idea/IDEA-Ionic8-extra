@@ -217,6 +217,10 @@ export class IDEAAttachmentsComponent {
     } catch (err: any) {
       if (err.message === 'File is too big')
         err.message = this._translate._('IDEA_COMMON.ATTACHMENTS.FILE_IS_TOO_BIG', { maxSize: this.maxSize });
+      else if (err.message === 'File type not accepted')
+        err.message = this._translate._('IDEA_COMMON.ATTACHMENTS.FILE_TYPE_NOT_ACCEPTED');
+      else if (err.message === 'Upload failed')
+        err.message = this._translate._('IDEA_COMMON.ATTACHMENTS.ERROR_UPLOADING_ATTACHMENT');
       this.uploadErrors.update(uploadErrors => {
         uploadErrors.push({ file: attachment.name, error: err.message });
         return uploadErrors;
